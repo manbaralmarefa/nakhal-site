@@ -1,1 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>خريطة ولاية نخل</title>
 
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+body{margin:0;font-family:'Tahoma';direction:rtl;}
+header{background:#5d4037;color:white;text-align:center;padding:20px;}
+#map{height:500px;}
+.top-btn{
+    position:absolute;
+    top:20px;
+    left:20px;
+    background:#d4af37;
+    color:white;
+    padding:10px;
+    text-decoration:none;
+    border-radius:10px;
+}
+footer{background:#5d4037;color:white;text-align:center;padding:10px;}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1> خريطة تفاعلية - ولاية نخل</h1>
+<p>اضغط على أي موقع لاستكشافه</p>
+</header>
+
+<a class="top-btn" href="feedback.php">أضف تجربتك</a>
+
+<div id="map"></div>
+
+<footer>
+<p>إعداد الطالبة: سجى علي الصبحي </p>
+</footer>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+var map = L.map('map').setView([23.39, 57.83], 12);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+ attribution:'© OpenStreetMap'
+}).addTo(map);
+
+// المعالم الأساسية
+
+// قلعة نخل
+L.marker([23.3915,57.8267]).addTo(map)
+.on('click',()=>location.href="fort.html");
+
+// عين الثوارة
+L.marker([23.3950,57.8300]).addTo(map)
+.on('click',()=>location.href="spring.html");
+
+// وادي الأبيض
+L.marker([23.3650,57.7800]).addTo(map)
+.on('click',()=>location.href="wadi.html");
+
+// قرية وكان
+L.marker([23.3030,57.8900]).addTo(map)
+.on('click',()=>location.href="village.html");
+
+// ممشى جبل اللبان
+L.marker([23.3700,57.8000]).addTo(map)
+.on('click',()=>location.href="laban.html");
+
+// خبة القعدان
+L.marker([23.3200,57.7200]).addTo(map)
+.on('click',()=>location.href="qadan.html");
+
+
+
+</script>
+
+</body>
+</html>
